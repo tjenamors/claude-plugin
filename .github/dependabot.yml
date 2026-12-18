@@ -1,0 +1,19 @@
+version: 2
+# Daily, held back by a 14-day cooldown like the mods. Submodule updates move a mod's pointer; CI then fails until
+# `npm run sync` has regenerated the plugin's settings and types, which is done on the pull request's branch.
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily
+    cooldown:
+      default-days: 14
+    commit-message:
+      prefix: build(deps)
+
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: daily
+    commit-message:
+      prefix: build(mods)
