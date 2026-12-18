@@ -1,0 +1,3 @@
+[submodule "plugins/tjenamors/mods/radio"]
+	path = plugins/tjenamors/mods/radio
+	url = https://github.com/tjenamors/claude-mod-radio.git

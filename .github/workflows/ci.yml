@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # network.hosts needs 2.1.328 or newer; submodules in a plugin are fetched from 2.1.295.
+  CLAUDE_CODE_VERSION: 2.1.348
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: Script tests
+        run: npm test
+      - name: Generated files are up to date
+        run: npm run sync:check
+      - name: Claude Code CLI (pinned; validate and plugin test need no login)
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Validate (plugin strict with the plugin directory profile, then the marketplace)
+        run: npm run validate
+      - name: Engine tests of the mods against this manifest
+        run: npm run test:engine
