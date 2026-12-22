@@ -34,7 +34,8 @@ may change code, push commits or open pull requests. Dependabot only proposes up
 People install from `release`, a flat copy of `main`: the mods' files copied in place of their submodules, without
 `.gitmodules`, tests or dev files (Claude Desktop does not fetch submodules). After every push to `main` that
 passes CI, the `release` job builds it with `scripts/build-release.mjs`, validates it, and publishes it with
-`scripts/publish-release.mjs` as one commit on `release`, made and signed by GitHub through its API. Nobody
+`scripts/publish-release.mjs` as one commit on `release`, made and signed by GitHub through its API. A commit
+GitHub refuses because it does not see the new tree yet (HTTP 422) is tried again (`--retry-delays`). Nobody
 commits to `release` by hand.
 
 ```
