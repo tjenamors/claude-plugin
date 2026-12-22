@@ -19,3 +19,7 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in
 
 - The radio mod is 0.2.0 (AGPL-3.0-only): its settings are now `radioAutostart`, `radioNowPlaying` and
   `radioFavorite1`-`3`. Set autostart again under its new name.
+
+### Fixed
+
+- Publishing `release` tries the commit again when GitHub does not see the tree it just made (HTTP 422).
