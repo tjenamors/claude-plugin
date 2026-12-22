@@ -21,3 +21,16 @@ together with the generated files. Dependabot proposes submodule updates too.
 
 CI (`.github/workflows/ci.yml`) runs all of the above with the submodules checked out, against a pinned Claude Code
 CLI. Every commit must carry a verified signature.
+
+## The release branch
+
+People install from `release`, a flat copy of `main`: the mods' files copied in place of their submodules, without
+`.gitmodules`, tests or dev files (Claude Desktop does not fetch submodules). After every push to `main` that
+passes CI, the `release` job builds it with `scripts/build-release.mjs`, validates it, and publishes it with
+`scripts/publish-release.mjs` as one commit on `release`, made and signed by GitHub through its API. Nobody
+commits to `release` by hand.
+
+```
+npm run release:build -- --out ../release --dry-run     # list what goes in
+npm run release:publish -- --dir ../release --repo tjenamors/claude-plugin --message test --dry-run
+```

@@ -10,12 +10,13 @@ beyond the command is off until you turn it on.
 From a shell:
 
 ```
-claude plugin marketplace add tjenamors/claude-plugin
+claude plugin marketplace add tjenamors/claude-plugin@release
 claude plugin install tjenamors@tjenamors
 ```
 
-Or at the prompt of a Claude Code session: `/plugin marketplace add tjenamors/claude-plugin`, then
-`/plugin install tjenamors@tjenamors`, and pick a scope (user scope loads it in every session).
+Or at the prompt of a Claude Code session: `/plugin marketplace add tjenamors/claude-plugin@release`, then
+`/plugin install tjenamors@tjenamors`, and pick a scope (user scope loads it in every session). The `release`
+branch is a flat copy of `main` without submodules, so it installs in Claude Desktop too.
 
 ## Use
 

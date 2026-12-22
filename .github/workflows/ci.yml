@@ -9,6 +9,9 @@ permissions:
   contents: read
 
 env:
+  # The flat copy of main that people install from (no submodules: Claude Desktop does not fetch them).
+  RELEASE_BRANCH: release
+  RELEASE_DIR: ${{ github.workspace }}/../release
   # network.hosts needs 2.1.328 or newer; submodules in a plugin are fetched from 2.1.295.
   CLAUDE_CODE_VERSION: 2.1.348
 
@@ -33,3 +36,42 @@ jobs:
         run: npm run validate
       - name: Engine tests of the mods against this manifest
         run: npm run test:engine
+
+  release:
+    # Only after a push to main passed every check: publish the flat copy to the release branch.
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: release
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+      - name: Build the flat copy
+        run: npm run release:build -- --out "$RELEASE_DIR"
+      - name: Claude Code CLI (pinned)
+        run: npm install --global "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - name: Validate the flat copy (in a repository, so the root README counts)
+        run: |
+          git init -q "$RELEASE_DIR"
+          trap 'rm -rf "$RELEASE_DIR/.git"' EXIT
+          test ! -e "$RELEASE_DIR/.gitmodules"
+          claude plugin validate --strict --profile directory "$RELEASE_DIR/plugins/tjenamors"
+          claude plugin validate --strict "$RELEASE_DIR"
+      - name: Publish to the release branch (commit made and signed by GitHub)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          npm run release:publish --
+          --dir "$RELEASE_DIR"
+          --repo "$GITHUB_REPOSITORY"
+          --branch "$RELEASE_BRANCH"
+          --message "release: ${GITHUB_SHA::7} from main"
