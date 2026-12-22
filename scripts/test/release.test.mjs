@@ -7,6 +7,7 @@ import { releaseFiles } from '../lib/release-files.mjs'
 import { copyFiles } from '../lib/copy-files.mjs'
 import { publishRelease } from '../lib/publish-release.mjs'
 import { gitBlobSha } from '../lib/git-blob-sha.mjs'
+import { retry } from '../lib/retry.mjs'
 
 /** A directory listing over { path: text }, as readdir with withFileTypes. */
 function memoryReaddir(files) {
@@ -165,4 +166,44 @@ test('publishRelease passes on an error other than a missing branch', async () =
     throw Object.assign(new Error('Bad credentials'), { status: 401 })
   }
   await assert.rejects(publishRelease(publish({ files: [] }), { api }), /Bad credentials/)
+})
+
+test('retry answers with the first success and waits each delay before a new try', async () => {
+  const waits = []
+  let tries = 0
+  const value = await retry(async () => (++tries < 3 ? Promise.reject(Object.assign(new Error('lag'), { status: 422 })) : 'ok'), {
+    when: (error) => error.status === 422,
+    delays: [10, 20, 40],
+    sleep: async (ms) => waits.push(ms),
+  })
+  assert.equal(value, 'ok')
+  assert.deepEqual(waits, [10, 20])
+})
+
+test('retry passes on an error it should not retry, and the last error once the delays run out', async () => {
+  const sleep = async () => {}
+  const boom = Object.assign(new Error('Bad credentials'), { status: 401 })
+  await assert.rejects(retry(async () => Promise.reject(boom), { when: (e) => e.status === 422, delays: [1], sleep }), /Bad credentials/)
+  let tries = 0
+  const lag = async () => Promise.reject(Object.assign(new Error(`lag ${++tries}`), { status: 422 }))
+  await assert.rejects(retry(lag, { when: (e) => e.status === 422, delays: [1, 1], sleep }), /lag 3/)
+})
+
+test('publishRelease retries the commit while GitHub does not see the new tree yet (HTTP 422)', async () => {
+  const gh = fakeApi({ head: 'commit0', files: {} })
+  let refused = 0
+  const api = async (method, path, body) => {
+    if (method === 'POST' && path === 'repos/o/r/git/commits' && refused++ < 2) {
+      throw Object.assign(new Error('gh: Tree SHA does not exist (HTTP 422)'), { status: 422 })
+    }
+    return gh.api(method, path, body)
+  }
+  const waits = []
+  const result = await publishRelease(publish({ files: [{ path: 'a.md', content: a }] }), {
+    api,
+    delays: [5, 10, 20],
+    sleep: async (ms) => waits.push(ms),
+  })
+  assert.equal(result.commit, 'commit1')
+  assert.deepEqual(waits, [5, 10])
 })
