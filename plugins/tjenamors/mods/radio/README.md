@@ -60,7 +60,8 @@ No tracking, no analytics. Only with `radioNowPlaying` on or a favorite written 
 ## More
 
 - [How it opens the browser](docs/opening-the-browser.md)
-- [Development](docs/development.md): `npm ci && npm test`, Node 26 or newer
+- [Development](docs/development.md): `npm ci && npm test`, Node 26 or newer. Made for Claude: changes come only
+  from Claude Code ([AGENTS.md](AGENTS.md)).
 - [Changelog](CHANGELOG.md)
 
 ## Licence
