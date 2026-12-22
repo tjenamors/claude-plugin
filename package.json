@@ -9,7 +9,7 @@
   "scripts": {
     "test": "node --test scripts/test/",
     "sync": "node scripts/sync-mods.mjs",
-    "sync:check": "node scripts/sync-mods.mjs --check",
+    "sync:check": "node scripts/sync-mods.mjs --check --require-prefix",
     "validate": "claude plugin validate --strict --profile directory ./plugins/tjenamors && claude plugin validate --strict .",
     "test:engine": "claude plugin test ./plugins/tjenamors",
     "release:build": "node scripts/build-release.mjs",

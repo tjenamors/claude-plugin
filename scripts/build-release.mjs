@@ -18,7 +18,7 @@ Options:
                         (default: .claude-plugin,plugins,README.md,LICENSE,SECURITY.md,CHANGELOG.md,docs)
   --mods-root DIR       mods folder, relative to --src (default: plugins/tjenamors/mods)
   --mod-exclude LIST    comma-separated names left out of each mod; a trailing * matches a prefix
-                        (default: .claude,.claude-plugin,.github,.editorconfig,.gitignore,.node-version,AGENTS.md,
+                        (default: .claude,.claude-plugin,.github,.editorconfig,.gitignore,.node-version,AGENTS.md,CLAUDE.md,
                         coverage,node_modules,package.json,package-lock.json,scripts,test,tsconfig*,types)
   --dry-run             copy nothing; list the files
   -h, --help            show this help`
@@ -36,7 +36,7 @@ try {
       'mod-exclude': {
         type: 'string',
         default:
-          '.claude,.claude-plugin,.github,.editorconfig,.gitignore,.node-version,AGENTS.md,coverage,node_modules,package.json,package-lock.json,scripts,test,tsconfig*,types',
+          '.claude,.claude-plugin,.github,.editorconfig,.gitignore,.node-version,AGENTS.md,CLAUDE.md,coverage,node_modules,package.json,package-lock.json,scripts,test,tsconfig*,types',
       },
       'dry-run': { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
