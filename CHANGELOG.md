@@ -11,3 +11,5 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in
 - The plugin `tjenamors`, made of mods as git submodules. First mod: the radio
   ([tjenamors/claude-mod-radio](https://github.com/tjenamors/claude-mod-radio)), with `/tjenamors:radio`.
 - `scripts/sync-mods.mjs`: generates the plugin's settings and state types from the mods; CI checks them.
+- The `release` branch: a flat copy of `main` without submodules, published by CI after every push to `main`
+  (`scripts/build-release.mjs`, `scripts/publish-release.mjs`). Install from `tjenamors/claude-plugin@release`.
