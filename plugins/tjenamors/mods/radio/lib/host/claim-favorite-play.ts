@@ -17,11 +17,11 @@ export async function claimFavoritePlay(
   random: () => number = Math.random,
 ): Promise<boolean> {
   await $.clock.sleep(Math.floor(random() * jitterMs))
-  const held = await $.store.get('favoritePlay')
+  const held = await $.store.get('radioFavoritePlay')
   if (isRecord(held) && held['key'] === key) return false
   const token = `${random().toString(36).slice(2)}-${Date.now().toString(36)}`
-  await $.store.set('favoritePlay', { key, token })
+  await $.store.set('radioFavoritePlay', { key, token })
   await $.clock.sleep(CLAIM_TIMING.settleMs)
-  const standing = await $.store.get('favoritePlay')
+  const standing = await $.store.get('radioFavoritePlay')
   return isRecord(standing) && standing['key'] === key && standing['token'] === token
 }

@@ -12,7 +12,7 @@ What the mod does on your computer, all of it:
   URL is fixed to https://tjenamors.se/.
 - Keeps two booleans in the session's state (whether autostart already ran, whether it opened the radio) and shows
   a toast after autostart or when a favorite starts.
-- Only with `nowPlaying` on or a favorite written, and only in interactive sessions: sends a plain `GET`, without
+- Only with `radioNowPlaying` on or a favorite written, and only in interactive sessions: sends a plain `GET`, without
   credentials or a body, to the fixed URL https://radio.tjenamors.se/api/nowplaying/1 through Claude Code's
   `$.http.fetch`, about once a song. The answer is parsed as JSON and only the song's id, artist, title and timing
   are read; it is shown as text and never run, opened or passed to a program.

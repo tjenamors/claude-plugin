@@ -1,5 +1,5 @@
 /** The mod's session flags in `$.state`: whether autostart already ran, and whether the radio was opened. */
-export type StateKey = 'autostartClaimed' | 'radioOpened'
+export type StateKey = 'radioAutostartClaimed' | 'radioOpened'
 
 /** The part of the engine's `$.state` the mod uses: booleans for the session, optionally written only if unchanged. */
 export type StateHost = {

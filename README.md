@@ -31,17 +31,20 @@ Opens https://tjenamors.se/ in your browser. Where no browser would be seen (ove
 
 All off or empty by default. Change them in `/config`.
 
-| Setting                  | What it does                                                          |
-| ------------------------ | --------------------------------------------------------------------- |
-| `autostart`              | Opens the radio once per interactive session.                         |
-| `nowPlaying`             | Shows the song on air in the status line.                             |
-| `favorite1`              | Opens the radio when this song starts. One favorite is recommended.   |
-| `favorite2`, `favorite3` | Up to two more favorites.                                             |
+| Setting                            | What it does                                                        |
+| ---------------------------------- | ------------------------------------------------------------------- |
+| `radioAutostart`                   | Opens the radio once per interactive session.                       |
+| `radioNowPlaying`                  | Shows the song on air in the status line.                           |
+| `radioFavorite1`                   | Opens the radio when this song starts. One favorite is recommended. |
+| `radioFavorite2`, `radioFavorite3` | Up to two more favorites.                                           |
+
+Every setting starts with its mod's name.
 
 ## More
 
 - [Mods](docs/mods.md): how the plugin is put together, and how to add a mod.
-- [Development](docs/development.md): tests, validation and the generated files.
+- [Development](docs/development.md): tests, validation, the generated files, and who may change the code
+  (Claude Code only).
 - [Privacy](docs/privacy.md) and [security](SECURITY.md).
 - [Changelog](CHANGELOG.md).
 

@@ -5,12 +5,14 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in `.cl
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
 ### Added
 
-- `nowPlaying` setting: the song on air in the status line, from the station's public now-playing API (off by
+- `radioNowPlaying` setting: the song on air in the status line, from the station's public now-playing API (off by
   default; the mod's only network request, made only when this or a favorite is set).
-- `favorite1` to `favorite3` settings: the radio opens when a favorite song starts, once per play and in one
-  session; a session that already opened the radio only notes it. One favorite is recommended.
+- `radioFavorite1` to `radioFavorite3` settings: the radio opens when a favorite song starts, once per play and in
+  one session; a session that already opened the radio only notes it. One favorite is recommended.
 - An SBOM (SPDX JSON) of the lockfile for every change on `main` and on every release.
 - Node's types follow Node 26.
 - Daily Dependabot updates for GitHub Actions and npm after a cooldown, patches grouped apart from minor and major
@@ -18,9 +20,16 @@ the version follows [Semantic Versioning](https://semver.org/); it lives in `.cl
 
 ### Changed
 
-- The plugin is now named `tjenamors` and its command is `/tjenamors:radio`. Install it with
-  `/plugin install tjenamors --marketplace tjenamors/claude-mod-radio`; remove `tjenamors-radio` if you installed
-  it, and set its settings again (they were kept under the old name).
+- The licence is now the GNU Affero General Public License v3.0 (`AGPL-3.0-only`), the same as the
+  `tjenamors` plugin. Everything published before this change stays available under MIT.
+- The mod is now part of the `tjenamors` plugin, installed from tjenamors/claude-plugin
+  (`claude plugin marketplace add tjenamors/claude-plugin`, then `claude plugin install tjenamors@tjenamors`); this
+  repository has no marketplace any more. The command is `/tjenamors:radio`. Remove `tjenamors-radio` if you
+  installed it.
+- Every key the mod owns starts with `radio`, so it cannot clash with another mod in the plugin: the settings are
+  `radioAutostart`, `radioNowPlaying` and `radioFavorite1` to `radioFavorite3` (set `autostart` again under its new
+  name), the session flag is `radioAutostartClaimed` and the store entry `radioFavoritePlay`.
+- README holds what you need to get started; the details moved to `docs/`.
 
 ### Fixed
 
