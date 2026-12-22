@@ -32,7 +32,7 @@ test('a missing required flag fails', async () => {
   assert.match(publish.stderr, /--repo is required/)
 })
 
-test('build-release copies a flat tree without submodule or dev files', async (t) => {
+test('build-release copies a flat tree without submodule, dev or agent files', async (t) => {
   const dir = await mkdtemp(join(tmpdir(), 'build-release-'))
   t.after(() => rm(dir, { recursive: true, force: true }))
   const files = {
@@ -41,6 +41,8 @@ test('build-release copies a flat tree without submodule or dev files', async (t
     'package.json': '{}',
     'plugins/tjenamors/.claude-plugin/plugin.json': '{}',
     'plugins/tjenamors/mods/radio/.git': 'gitdir: x',
+    'plugins/tjenamors/mods/radio/AGENTS.md': '',
+    'plugins/tjenamors/mods/radio/CLAUDE.md': '',
     'plugins/tjenamors/mods/radio/hooks/register.ts': '',
     'plugins/tjenamors/mods/radio/test/a.spec.ts': '',
   }

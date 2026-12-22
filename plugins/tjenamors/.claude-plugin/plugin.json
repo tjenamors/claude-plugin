@@ -1,6 +1,6 @@
 {
   "name": "tjenamors",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "TjenaMors in Claude Code: Swedish satirical punk, ska and metal. First part: /tjenamors:radio opens TjenaMors Radio in your default browser on macOS, Linux and Windows.",
   "author": {
     "name": "TjenaMors",
@@ -32,31 +32,31 @@
   ],
   "types": "./types/index.d.ts",
   "userConfig": {
-    "autostart": {
+    "radioAutostart": {
       "type": "boolean",
       "title": "Open the radio when a session starts",
       "description": "Opens TjenaMors Radio in your browser once per interactive session on this computer (not over SSH or on a phone).",
       "default": false
     },
-    "nowPlaying": {
+    "radioNowPlaying": {
       "type": "boolean",
       "title": "Show what is playing",
       "description": "Shows the song on air in the status line. Asks the station's public now-playing API (radio.tjenamors.se) about once a song; nothing is sent.",
       "default": false
     },
-    "favorite1": {
+    "radioFavorite1": {
       "type": "string",
       "title": "Favorite song",
       "description": "Opens the radio when this song starts, once, in one session. Write the title or \"Artist - Title\" (case does not matter). One favorite is recommended; up to three.",
       "default": ""
     },
-    "favorite2": {
+    "radioFavorite2": {
       "type": "string",
       "title": "Second favorite (optional)",
       "description": "A second song that opens the radio when it starts. Leave empty: one favorite is recommended.",
       "default": ""
     },
-    "favorite3": {
+    "radioFavorite3": {
       "type": "string",
       "title": "Third favorite (optional)",
       "description": "A third and last song that opens the radio when it starts. Leave empty: one favorite is recommended.",
