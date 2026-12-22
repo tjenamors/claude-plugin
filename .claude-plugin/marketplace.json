@@ -1,0 +1,17 @@
+{
+  "name": "tjenamors",
+  "owner": {
+    "name": "TjenaMors",
+    "url": "https://tjenamors.se/"
+  },
+  "metadata": {
+    "description": "TjenaMors for your coding sessions."
+  },
+  "plugins": [
+    {
+      "name": "tjenamors",
+      "source": "./plugins/tjenamors",
+      "description": "TjenaMors in Claude Code. First part: /tjenamors:radio opens TjenaMors Radio in your default browser."
+    }
+  ]
+}
